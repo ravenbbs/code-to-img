@@ -91,6 +91,8 @@ function CodeEditor({
                   .setAttribute("aria-label", "Código")
               }
               width="100%"
+              // Alto del ejemplo inicial (12 líneas de 24 px): evita un salto al cargar
+              height="288px"
               fontSize={15}
               lineHeight={24}
               minLines={3}
