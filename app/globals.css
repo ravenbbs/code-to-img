@@ -52,6 +52,11 @@ body {
   display: none;
 }
 
+/* html2canvas mide el texto con una imagen auxiliar. Tailwind la vuelve un bloque y desplaza el código */
+body > div > img {
+  display: inline;
+}
+
 .handle {
   position: absolute;
   top: 50%;
