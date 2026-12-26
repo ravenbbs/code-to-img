@@ -50,6 +50,16 @@ export default function Home() {
       logging: false,
       ignoreElements: (element) =>
         hiddenInImage.some((name) => element.classList.contains(name)),
+      // html2canvas recorta el texto de los campos: en la imagen, el título es texto normal
+      onclone: (_, element) => {
+        const input = element.querySelector("input");
+        if (!input) return;
+        const text = document.createElement("div");
+        text.className = input.className;
+        text.style.color = input.style.color;
+        text.textContent = title;
+        input.replaceWith(text);
+      },
     });
 
     return new Promise<Blob>((resolve, reject) =>
