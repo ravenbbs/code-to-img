@@ -1,14 +1,23 @@
-"use client"
-import React from "react"
-
 function Footer() {
   return (
-    <footer>
-      <p className="py-8 font-semibold cursor-default">
-        Made by <a href="https://github.com/ravenbbs" target="_blank" className="cursor-pointer hover:text-indigo-500 transition-all duration-300">Julio Condor</a>
-      </p>
+    <footer className="py-8 text-center text-sm">
+      Hecho por{" "}
+      <a
+        href="https://juliocondor.vercel.app"
+        className="font-medium text-[#ece9f3] underline-offset-4 hover:underline"
+      >
+        Julio Condor
+      </a>
+      . Código en{" "}
+      <a
+        href="https://github.com/ravenbbs/code-to-img"
+        className="font-medium text-[#ece9f3] underline-offset-4 hover:underline"
+      >
+        GitHub
+      </a>
+      .
     </footer>
-  )
+  );
 }
 
-export default Footer
+export default Footer;
