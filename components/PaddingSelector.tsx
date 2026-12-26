@@ -1,43 +1,34 @@
-"use client"
-
-import React from "react"
+import { paddings, type Padding } from "@/utils/utilities";
 
 interface PaddingSelectorProps {
-  paddings: string[];
-  currentPadding: string;
-  setCurrentPadding: (padding: string) => void;
+  padding: Padding;
+  setPadding: (padding: Padding) => void;
 }
 
-function PaddingSelector({
-  paddings,
-  currentPadding,
-  setCurrentPadding
-}: PaddingSelectorProps) {
-
-  const changePadding = (newPadding: string) => {
-    setCurrentPadding(newPadding);
-
-  };
-
-  return (    
-  <div>
-    <p className="py-[5px] text-sm font-medium">Padding</p>
-    <div className="flex gap-2">
-       {paddings.map((padding, i) => {
-      return (
-      <button 
-      className={`hover-item rounded-md ${currentPadding == padding ? 'bg-[#3f3f3f] text-[#cccccc]' : '' } `}
-      onClick={() => changePadding(padding)} 
-      key={i}>
-        {padding}
-      </button>
-      )
-    })}
-    </div>
-   
-
-  </div>
-)
+function PaddingSelector({ padding, setPadding }: PaddingSelectorProps) {
+  return (
+    <fieldset>
+      <legend className="etiqueta">Margen</legend>
+      <div className="campo flex items-center gap-1 !px-1">
+        {paddings.map((option) => (
+          <button
+            key={option.name}
+            type="button"
+            aria-label={option.label}
+            aria-pressed={option.name === padding.name}
+            onClick={() => setPadding(option)}
+            className={`h-8 min-w-9 rounded-md px-2 transition-colors ${
+              option.name === padding.name
+                ? "bg-violet-600 text-white"
+                : "hover:bg-[#262232]"
+            }`}
+          >
+            {option.name}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
 }
 
-export default PaddingSelector
+export default PaddingSelector;
