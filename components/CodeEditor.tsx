@@ -2,6 +2,7 @@
 
 import type { Ref } from "react";
 import { Resizable } from "re-resizable";
+import { config } from "ace-builds";
 import AceEditor from "react-ace";
 
 import "ace-builds/src-noconflict/mode-css";
@@ -21,6 +22,9 @@ import "ace-builds/src-noconflict/theme-terminal";
 import "ace-builds/src-noconflict/theme-twilight";
 
 import type { Language, Padding, Theme } from "@/utils/utilities";
+
+// Solo se colorea el código: no hace falta el proceso que busca errores
+config.setDefaultValue("session", "useWorker", false);
 
 interface CodeEditorProps {
   background: string;
@@ -69,7 +73,7 @@ function CodeEditor({
               aria-label="Título de la ventana"
               value={title}
               onChange={(event) => setTitle(event.target.value)}
-              className="h-9 w-full min-w-0 bg-transparent text-center text-sm font-medium"
+              className="w-full min-w-0 bg-transparent py-2 text-center text-sm font-medium leading-[17px]"
               style={{ color: theme.light ? "#4a4a4a" : "#b9b6c2" }}
             />
             <img className="h-7 w-7" src={language.icon} alt="" />
@@ -81,11 +85,7 @@ function CodeEditor({
               theme={theme.id}
               value={code}
               onChange={setCode}
-              // Solo se colorea el código: no hace falta el proceso que busca errores
-              onBeforeLoad={(ace: any) =>
-                ace.config.setDefaultValue("session", "useWorker", false)
-              }
-              onLoad={(editor: any) =>
+              onLoad={(editor) =>
                 editor.textInput
                   .getElement()
                   .setAttribute("aria-label", "Código")

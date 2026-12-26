@@ -10,7 +10,7 @@ function ThemeSelector({ theme, setTheme }: ThemeSelectorProps) {
     <label>
       <span className="etiqueta">Tema</span>
       <select
-        className="campo w-40"
+        className="campo w-36"
         value={theme.id}
         onChange={(event) =>
           setTheme(

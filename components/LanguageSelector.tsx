@@ -10,7 +10,7 @@ function LanguageSelector({ language, setLanguage }: LanguageSelectorProps) {
     <label>
       <span className="etiqueta">Lenguaje</span>
       <select
-        className="campo w-36"
+        className="campo w-32"
         value={language.mode}
         onChange={(event) =>
           setLanguage(
